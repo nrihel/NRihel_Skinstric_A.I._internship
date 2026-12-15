@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fcfcfc;
+  --foreground: #1a1b1c;
+}
+
+@layer theme {
+  :root {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-roobert);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a1b1c;
+    --foreground: #fcfcfc;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-roobert), sans-serif;
+}
