@@ -121,7 +121,9 @@ return (
                     </div>
                 </Link>
                 <div className="fixed bottom-15 left-15 w-8 h-8 rotate-45 border border-dashed transition-transform duration 300 group-hover:scale-150 pointer-events-none"></div>
-                <div className="transition-transform duration-300 group-hover:translate-x-4 ml-3 text-[14px] font-semibold uppercase">back</div>
+                <div className="transition-transform duration-300 group-hover:translate-x-4 ml-3 text-[14px] font-semibold uppercase">
+                    back
+                </div>
             </div>
         {isSubmitted && (
             <div className="group fixed flex justify-center items-center bottom-15 right-15">
