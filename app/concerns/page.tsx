@@ -204,7 +204,7 @@ export default function Concerns() {
                         </div>
                     </div>      
                 <p className="text-xs uppercase tracking-wider text-gray-600 mt-2">
-                    skin health &amp; aging
+                    skin health &amp; aging {loading ? "-loading..." : ""}
                 </p>
                 </div>
 
@@ -280,6 +280,7 @@ export default function Concerns() {
                 </div>
             </div>
 
+            {/*footer bar */}
             <div className="flex flex-wrap items-center justify-between gap-4 px-6 pt-8">
                 <div className="group flex justify-center items-center cursor-pointer z-50">
                     <Link 
