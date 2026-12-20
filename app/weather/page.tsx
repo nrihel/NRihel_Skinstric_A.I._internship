@@ -267,7 +267,7 @@ export default function Weather() {
                     </h1>
                     <div className="flex items-center gap-8 mr-8">
                         <Link 
-                            href="/weather"
+                            href="/skin-type"
                             aria-label="Previous section"
                             className="flex items-center justify-center w-10 h-10 border-3 border-[#1a1b1c] rotate-45 hover:scale-125 transition-transform"
                         >                

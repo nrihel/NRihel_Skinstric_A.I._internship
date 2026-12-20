@@ -271,6 +271,7 @@ export default function Demographics() {
         </div>
     </div>
 
+{/*footer row */}
     <div className="group flex flex-wrap items-center justify-between gap-4 px-6 pt-8">
         <div className="group flex justify-center items-center cursor-pointer z-50">
             <Link 
@@ -281,7 +282,7 @@ export default function Demographics() {
                     <FaPlay className="rotate-180 text-[#fcfcfc] text-[12px]" />
                 </div>
             </Link>
-            <div className="absolute left-6 w-8 h-8 rotate-45 border border-dashed transition-transform duration 300 group-hover:scale-150 pointer-events-none"></div>
+            <div className="absolute left-6 w-8 h-8 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-150 pointer-events-none"></div>
             <div className="transition-transform duration-300 group-hover:translate-x-4 ml-3 text-[14px] font-semibold uppercase">
                 back
             </div>
