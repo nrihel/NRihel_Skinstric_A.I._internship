@@ -3,8 +3,28 @@
 import { FaPlay } from "react-icons/fa"
 import Navbar from "../components/navbar"
 import Link from "next/link"
+import Loading from "../components/loading"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 
-export default function analysis() {
+export default function Analysis() {
+    const [loading, setLoading] = useState(false);
+    const router = useRouter();
+
+    const handleSummaryClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        setLoading(true);
+
+        setTimeout(() => {
+            router.push("/summary")
+        }, 2500);
+    };
+
+    if (loading) {
+        return <Loading 
+            text="preparing your summary"
+            className="font-semibold text-[18px]" />
+    }
     return(
     <>
     <Navbar />
@@ -55,6 +75,7 @@ export default function analysis() {
         </div>
     </div>
 
+        {/*footer row */}
       <div className="group fixed flex justify-center items-center bottom-15 left-8 md:bottom-15 md:left-15 cursor-pointer">
         <Link 
             href="/"
@@ -67,10 +88,11 @@ export default function analysis() {
         <div className="fixed bottom-15 left-8 md:bottom-15 md:left-15 w-10 h-10 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-150 pointer-events-none"></div>
         <div className="transition-transform duration-300 group-hover:translate-x-4 ml-4 text-[14px] font-semibold uppercase">back</div>
     </div>
-
     <div className="fixed bottom-15 right-8 md:bottom-15 md:right-15 z-50 pointer-events-auto">
-        <button
+        <Link
+            href="/summary"
             type="button"
+            onClick={handleSummaryClick}
             className="group flex items-center cursor-pointer focus:outline-none disabled:opacity-50"
         >
             <span className="mr-4 text-[#1a1b1c] text-[14px] uppercase tracking-wider font-semibold transition-transform duration-300 group-hover:-translate-x-4">
@@ -81,7 +103,7 @@ export default function analysis() {
                 <FaPlay className="text-[12px] text-[#fcfcfc] -rotate-45"/>                  
             </span>
             </span>
-        </button>
+        </Link>
     </div>
         
     </>

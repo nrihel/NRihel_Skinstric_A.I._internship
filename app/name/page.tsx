@@ -80,7 +80,10 @@ return (
 
                 {loading ? (
                     <div className="flex flex-col items-center gap-2 z-10">
-                        <Loading />
+                        <Loading 
+                            text="analyzing..."
+                            className="text-3xl uppercase font-semibold"
+                        />
                         <div className="text-gray-400 uppercase text-base tracking-widest">Submitting...</div>
                     </div>
                 ) : isSubmitted ? (

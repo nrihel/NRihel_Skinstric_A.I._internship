@@ -361,11 +361,11 @@ export default function Results() {
       )}
 
       {uploading && (
-        <div className="fixed inset-0 z-500 bg-[#fcfcfc] flex flex-col items-center justify-center gap-3">
-          <Loading />
-          <div className="text-gray-400 text-3xl uppercase tracking-widest">analyzing image
-            <span className="animate-bounce">...</span>
-          </div>
+        <div className="fixed inset-0 z-500 bg-[#fcfcfc]">
+          <Loading 
+            text="analyzing image..."
+            className="text-gray-400 text-3xl font-semibold mt-3"
+          />
         </div>
       )}
 
