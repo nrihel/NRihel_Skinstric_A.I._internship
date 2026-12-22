@@ -640,11 +640,11 @@ return (
           href="/products"
           className="group flex items-center cursor-pointer"
         >
-          <span className="relative flex items-center justify-center w-9 h-9 border border-[#1a1b1c] bg-[#fcfcfc] rotate-45 transition-transform duration-300 group-hover:scale-110">
-            <span className="absolute inset-0.5 border border-dashed border-[#1a1b1c] pointer-events-none" />
-            <FaPlay className="rotate-180 text-[9px] text-[#1a1b1c]" />
+          <span className="relative flex items-center justify-center w-10 h-10 bg-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-125">
+            <span className="absolute inset-0.5 border border-dashed border-[#1a1b1c] transition-transform duration-300 group-hover:scale-135 pointer-events-none" />
+            <FaPlay className="rotate-135 text-[9px] text-[#fcfcfc]" />
           </span>
-          <span className="ml-4 text-xs font-bold uppercase tracking-wider transition-transform duration-300 group-hover:translate-x-2">
+          <span className="ml-4 text-xs font-bold uppercase tracking-wider transition-transform duration-300 group-hover:translate-x-4">
             back
           </span>
         </Link>
@@ -655,12 +655,12 @@ return (
           onClick={validateAndPlaceOrder}
           className="group flex items-center cursor-pointer disabled:opacity-40"
         >
-          <span className="mr-4 text-xs font-bold uppercase tracking-wider transition-transform duration-300 group-hover:-translate-x-2">
+          <span className="mr-4 text-xs font-bold uppercase tracking-wider transition-transform duration-300 group-hover:-translate-x-4">
             place order
           </span>
-          <span className="relative flex items-center justify-center w-10 h-10 border border-[#1a1b1c] bg-[#fcfcfc] rotate-45 transition-transform duration-300 group-hover:scale-110">
-            <span className="absolute inset-0.5 border border-dashed border-[#1a1b1c] pointer-events-none" />
-            <FaPlay className="-rotate-45 text-[9px] text-[#1a1b1c]" />
+          <span className="relative flex items-center justify-center w-10 h-10 bg-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-125">
+            <span className="absolute inset-0.5 border border-dashed border-[#1a1b1c] transition-transform duration-300 group-hover:scale-135 pointer-events-none" />
+            <FaPlay className="-rotate-45 text-[9px] text-[#fcfcfc]" />
           </span>
         </button>
       </div>
