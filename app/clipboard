@@ -1,0 +1,4 @@
+  const handleProductClick = (product: ProductDiamond) => {
+    if (product.id === "cleanser") return;
+    setActiveProductId((prev) => (prev === product.id ? null : product.id));
+  };

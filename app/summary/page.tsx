@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FaPlay } from "react-icons/fa";
 import Navbar from "../components/navbar";
+import { useRouter } from "next/navigation";
+import Loading from "../components/loading";
 
 interface ConcernOption {
   id: string;
@@ -145,12 +147,31 @@ export default function SummaryPage() {
     );
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+
     localStorage.setItem(
       "skinstricSelectedConcerns",
       JSON.stringify(selectedConcerns)
     );
+
+    setLoading(true);
+    setTimeout(() => {
+        router.push("/formula");
+    }, 2000);
   };
+
+  const router = useRouter();
+  const [loading, setLoading] = useState<boolean>(false)
+
+  if (loading) {
+    return (
+        <Loading
+            text="preparing your formula"
+            className="text-gray-400 text-xl md:text-2xl font-semibold mt-4"
+            />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#fcfcfc] text-[#1a1b1c] flex flex-col justify-between pb-8 overflow-x-hidden">
@@ -257,7 +278,7 @@ export default function SummaryPage() {
         </div>
         {/* Main Stage: shifts right when left drawer opens, or shifts left when "Haven't Found Yours?" expands */}
         <div
-          className={`flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-20 px-6 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          className={`flex flex-col lg:flex-row items-center justify-center mt-1 gap-16 lg:gap-20 px-6 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
             activeDrawerConcern
               ? "lg:translate-x-80"
               : isExpandedConcerns
@@ -339,7 +360,7 @@ export default function SummaryPage() {
               </button>
             ) : (
               /* Expanded View matching image_QiBoLO.png */
-              <div className="flex items-center gap-12">
+              <div className="flex items-center gap-20">
                 {/* Small "<" Back Diamond */}
                 <button
                   type="button"
@@ -437,7 +458,7 @@ export default function SummaryPage() {
         </div>
 
       {/* Bottom Section: Small "+" Diamond + Footer Navigation */}
-      <div className="px-6 pt-12">
+      <div className="px-6">
         {/* Bottom-Center "+" Add Concern Trigger (hidden when expanded grid is open) */}
         <div
           className={`flex flex-col items-center justify-center mb-6 transition-opacity duration-300 ${
@@ -451,7 +472,7 @@ export default function SummaryPage() {
               setIsExpandedConcerns(true);
             }}
             aria-label="Add custom concern"
-            className="w-9 h-9 border border-gray-200 hover:border-[#1a1b1c] rotate-45 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 border border-gray-400 hover:border-[#1a1b1c] rotate-45 flex items-center justify-center transition-colors cursor-pointer"
           >
             <span className="-rotate-45 text-xs text-gray-500">+</span>
           </button>
@@ -460,37 +481,38 @@ export default function SummaryPage() {
           </span>
         </div>
 
-        {/* Footer Bar: Back & Get Formula */}
-        <div className="flex items-center justify-between">
-          {/* Bottom-Left Back Button */}
-          <Link
-            href="/analysis"
-            className="group flex items-center cursor-pointer"
-          >
-            <span className="relative flex items-center justify-center w-9 h-9 border border-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-110">
-              <FaPlay className="rotate-135 text-[10px]" />
-            </span>
-            <span className="ml-4 text-xs font-semibold uppercase tracking-wider transition-transform duration-300 group-hover:translate-x-2">
-              back
-            </span>
-          </Link>
-
-          {/* Bottom-Right Get Formula Button */}
-          <Link
-            href="/formula"
+                {/*footer row */}
+      <div className="group fixed flex justify-center items-center bottom-15 left-8 md:bottom-15 md:left-15 cursor-pointer">
+        <Link 
+            href="/"
+            className="flex justify-center items-center w-10 h-10 rotate-45 bg-[#1a1b1c] transition-transform duration-300 group-hover:scale-125"
+        >
+            <div className="uppercase text-sm -rotate-45">
+                <FaPlay className="rotate-180 text-[12px] text-[#fcfcfc]" />
+            </div>
+        </Link>
+        <div className="fixed bottom-15 left-8 md:bottom-15 md:left-15 w-10 h-10 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-150 pointer-events-none"></div>
+        <div className="transition-transform duration-300 group-hover:translate-x-4 ml-4 text-[14px] font-semibold uppercase">back</div>
+    </div>
+    <div className="fixed bottom-15 right-8 md:bottom-15 md:right-15 z-50 pointer-events-auto">
+        <Link
+            href="/summary"
+            type="button"
             onClick={handleConfirm}
-            className="group flex items-center cursor-pointer"
-          >
-            <span className="mr-4 text-xs font-semibold uppercase tracking-wider transition-transform duration-300 group-hover:-translate-x-2">
-              get formula
+            className="group flex items-center cursor-pointer focus:outline-none disabled:opacity-50"
+        >
+            <span className="mr-4 text-[#1a1b1c] text-[14px] uppercase tracking-wider font-semibold transition-transform duration-300 group-hover:-translate-x-4">
+            get formula
             </span>
-            <span className="relative flex items-center justify-center w-9 h-9 border border-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-110">
-              <FaPlay className="-rotate-45 text-[10px]" />
+            <span className="relative flex items-center justify-center w-10 h-10 bg-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-125">
+            <span className="fixed w-10 h-10 flex items-center justify-center border-2 border-dashed border-[#1a1b1c] transition-transform duration-300 group-hover:scale-125 pointer-events-none">                  
+                <FaPlay className="text-[12px] text-[#fcfcfc] -rotate-45"/>                  
             </span>
-          </Link>
-        </div>
+            </span>
+        </Link>
+    </div>
       </div>
     </div>
-    </div>
+  </div>
   );
 }
