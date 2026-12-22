@@ -940,8 +940,16 @@ export default function ProductsPage() {
           href="/checkout"
           onClick={() =>
             localStorage.setItem(
-              "skinstricCartQuantities",
-              JSON.stringify(quantities)
+              "skinstricCart",
+              JSON.stringify({
+                formulaCode,
+                items: products.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                  price: p.price,
+                  quantity: quantities[p.id] ?? 0,
+                })),
+              })
             )
           }
           className="group flex items-center cursor-pointer"
