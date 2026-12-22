@@ -86,7 +86,9 @@ export default function Analysis() {
             </div>
         </Link>
         <div className="fixed bottom-15 left-8 md:bottom-15 md:left-15 w-10 h-10 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-150 pointer-events-none"></div>
-        <div className="transition-transform duration-300 group-hover:translate-x-4 ml-4 text-[14px] font-semibold uppercase">back</div>
+        <div className="transition-transform duration-300 group-hover:translate-x-4 ml-4 text-[14px] font-semibold uppercase">
+            back
+        </div>
     </div>
     <div className="fixed bottom-15 right-8 md:bottom-15 md:right-15 z-50 pointer-events-auto">
         <Link
