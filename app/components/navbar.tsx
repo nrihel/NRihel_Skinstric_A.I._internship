@@ -1,16 +1,34 @@
+"use client"
+
 import { useState, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 interface NavbarProps {
   className?: string;
 }
 
+const ROUTE_LABELS: Record<string, string> = {
+  "/": "intro",
+  "/testing": "intro",
+  "/result": "analysis",
+  "/select": "analysis",
+  "/summary": "summary",
+  "/formula": "formula",
+  "/products": "products",
+  "/checkout": "checkout",
+};
+
 export default function Navbar({ className = "" }: NavbarProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [openExitModal, setOpenExitModal] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const exitTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  const currentPageLabel =
+    ROUTE_LABELS[pathname] ??
+    (pathname.replace(/^\//, "").split("/")[0] || "intro");
+  
   useEffect(() => {
     return () => {
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
@@ -23,7 +41,7 @@ export default function Navbar({ className = "" }: NavbarProps) {
       setOpenExitModal(false);
       setIsLeaving(false);
       router.push("/");
-    }, 3000);
+    }, 2000);
   };
 
   const handleCancelLeave = () => {
@@ -49,7 +67,7 @@ export default function Navbar({ className = "" }: NavbarProps) {
                 skinstric
               </button>
               <span className="text-[14px] text-gray-400 px-2 uppercase inline-block">
-                [ intro ]
+                [ {currentPageLabel} ]
               </span>
             </div>
             <div>

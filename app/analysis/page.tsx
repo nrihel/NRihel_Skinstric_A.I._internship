@@ -101,7 +101,7 @@ export default function Analysis() {
             summary
             </span>
             <span className="relative flex items-center justify-center w-10 h-10 bg-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-125">
-            <span className="fixed w-10 h-10 flex items-center justify-center border-2 border-dashed border-[#1a1b1c] transition-transform duration-300 group-hover:scale-125 pointer-events-none">                  
+            <span className="fixed w-10 h-10 flex items-center justify-center border border-dashed border-[#1a1b1c] transition-transform duration-300 group-hover:scale-120 pointer-events-none">                  
                 <FaPlay className="text-[12px] text-[#fcfcfc] -rotate-45"/>                  
             </span>
             </span>

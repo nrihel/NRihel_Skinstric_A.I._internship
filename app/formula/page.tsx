@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FaPlay } from "react-icons/fa";
 import Navbar from "../components/navbar";
+import Loading from "../components/loading";
 
 type ViewLevel = "products" | "cleanser" | "key_ingredients";
 type ActivePerkDrawer =
@@ -531,7 +533,7 @@ export default function FormulaPage() {
   const [isFragranceModalOpen, setIsFragranceModalOpen] =
     useState<boolean>(false);
   const [selectedNoteId, setSelectedNoteId] = useState<string>("tea_tree_oil");
-  const [infoNoteId, setInfoNoteId] = useState<string | null>("tea_tree_oil");
+  const [infoNoteId, setInfoNoteId] = useState<string | null>(null);
 
   // Preservatives states
   const [preservativeMode, setPreservativeMode] = useState<
@@ -765,11 +767,15 @@ export default function FormulaPage() {
     setSelectedSwapTier(null);
     setShowSwapOptions(false);
   };
+  const router = useRouter();
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const handleSaveFormula = () => {
+  const handleSaveFormula = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+
     const chosenNote =
       NATURAL_FRAGRANCE_NOTES.find((n) => n.id === selectedNoteId)?.name ??
-      "Fragrance-Free";
+      "Fragrance-Free"
     const chosenPreservative =
       PRESERVATIVE_NOTES.find((p) => p.id === selectedPreservativeId)?.name ??
       "Triclosan";
@@ -777,6 +783,7 @@ export default function FormulaPage() {
     localStorage.setItem(
       "skinstricConfirmedFormula",
       JSON.stringify({
+        serumName: primarySerumName,
         ingredients: addedIngredients,
         fragrance: fragranceMode === "natural" ? chosenNote : fragranceMode,
         preservative: chosenPreservative,
@@ -784,6 +791,11 @@ export default function FormulaPage() {
         base: selectedBase,
       })
     );
+
+    setLoading(true);
+    setTimeout(() => {
+        router.push("/products");
+    }, 2000)
   };
 
   const isAnyLeftPanelOpen =
@@ -792,6 +804,15 @@ export default function FormulaPage() {
     activePerkDrawer === "consistency" ||
     activePerkDrawer === "base" ||
     (viewLevel === "key_ingredients" && Boolean(activeIngredientSpec));
+
+  if (loading) {
+            return (
+                <Loading
+                  text="preparing your products"
+                  className="text-gray-400 text-xl md:text-2xl font-semibold mt-4"
+                />
+            );
+        }
 
   return (
     <div className="min-h-screen bg-[#fcfcfc] text-[#1a1b1c] flex flex-col justify-between pb-8 overflow-x-hidden">
@@ -959,7 +980,7 @@ export default function FormulaPage() {
                       type="button"
                       onClick={() => {
                         setSelectedNoteId(note.id);
-                        setInfoNoteId(note.id);
+                        setInfoNoteId(null);
                       }}
                       className="flex items-center gap-3 text-left flex-1 cursor-pointer"
                     >
@@ -1018,7 +1039,7 @@ export default function FormulaPage() {
               onClick={() => {
                 setFragranceMode("natural");
                 setSelectedNoteId("tea_tree_oil");
-                setInfoNoteId("tea_tree_oil");
+                setInfoNoteId(null);
               }}
               className="px-4 py-1.5 border border-[#1a1b1c] bg-[#fcfcfc] text-[#1a1b1c] text-[10px] font-bold uppercase tracking-wider hover:bg-gray-100 cursor-pointer"
             >
@@ -1540,7 +1561,7 @@ export default function FormulaPage() {
                   onClick={() => {
                     setFragranceMode("natural");
                     setIsFragranceModalOpen(true);
-                    setInfoNoteId(selectedNoteId);
+                    setInfoNoteId(null);
                   }}
                   className={`absolute ${SLOTS.naturalBranch} w-28 h-28 md:w-36 md:h-36 rotate-45 bg-[#f3f3f4] text-[#1a1b1c] hover:border-gray-400 border border-transparent flex items-center justify-center cursor-pointer z-10`}
                 >
@@ -1734,7 +1755,7 @@ export default function FormulaPage() {
             className="group flex items-center pointer-events-auto cursor-pointer"
           >
             <span className="relative flex items-center justify-center w-10 h-10 bg-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-125">
-              <span className="absolute w-10 h-10 border-2 border-dashed transition-transform duration-300 group-hover:scale-125 pointer-events-none" />
+              <span className="absolute w-10 h-10 border border-dashed transition-transform duration-300 group-hover:scale-125 pointer-events-none" />
               <FaPlay className="rotate-135 text-[12px] text-[#fcfcfc] z-10" />
             </span>
             <span className="ml-4 text-sm font-bold uppercase tracking-wider text-[#1a1b1c] transition-transform duration-300 group-hover:translate-x-4">
@@ -1751,8 +1772,8 @@ export default function FormulaPage() {
           <span className="mr-4 text-sm font-bold uppercase tracking-wider text-[#1a1b1c] transition-transform duration-300 group-hover:-translate-x-4">
             see products
           </span>
-          <span className="relative flex items-center justify-center w-10 h-10 border border-[#1a1b1c] bg-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-110">
-            <span className="absolute inset-0.5 border-2 border-dashed border-[#1a1b1c] transition-transform duration-300 group-hover:scale-150 pointer-events-none" />
+          <span className="relative flex items-center justify-center w-10 h-10 bg-[#1a1b1c] rotate-45 transition-transform duration-300 group-hover:scale-110">
+            <span className="absolute inset-0.5 border border-dashed border-[#1a1b1c] transition-transform duration-300 group-hover:scale-140 pointer-events-none" />
             <FaPlay className="-rotate-45 text-[12px] text-[#fcfcfc]" />
           </span>
         </Link>

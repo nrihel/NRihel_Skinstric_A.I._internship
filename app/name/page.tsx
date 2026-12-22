@@ -117,13 +117,13 @@ return (
             <div className="group fixed flex justify-center items-center bottom-15 left-15 cursor-pointer z-50">
                 <Link 
                     href="/"
-                    className="flex justify-center items-center w-8 h-8 rotate-45 bg-[#1a1b1c] transition-transform duration-300 group-hover:scale-125"
+                    className="flex justify-center items-center w-10 h-10 rotate-45 bg-[#1a1b1c] transition-transform duration-300 group-hover:scale-125"
                 >
                     <div className="uppercase text-[#fcfcfc] text-sm -rotate-45">
                         <FaPlay className="rotate-180 text-[#fcfcfc] text-[12px]" />
                     </div>
                 </Link>
-                <div className="fixed bottom-15 left-15 w-8 h-8 rotate-45 border border-dashed transition-transform duration 300 group-hover:scale-150 pointer-events-none"></div>
+                <div className="fixed bottom-15 left-15 w-10 h-10 rotate-45 border border-dashed transition-transform duration 300 group-hover:scale-150 pointer-events-none"></div>
                 <div className="transition-transform duration-300 group-hover:translate-x-4 ml-3 text-[14px] font-semibold uppercase">
                     back
                 </div>
@@ -135,13 +135,13 @@ return (
                 </div>
                 <Link
                     href="/results"
-                    className="flex justify-center items-center w-8 h-8 rotate-45 bg-[#1a1b1c] transition-transform duration-300 group-hover:scale-125"
+                    className="flex justify-center items-center w-10 h-10 rotate-45 bg-[#1a1b1c] transition-transform duration-300 group-hover:scale-125"
                 >
                     <div className="uppercase text-[#fcfcfc] text-sm -rotate-45">
                         <FaPlay className="text-[#fcfcfc] text-[12px]" />
                     </div>
                 </Link>
-                <div className="fixed bottom-15 right-15 w-8 h-8 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-150 pointer-events-none"></div>
+                <div className="fixed bottom-15 right-15 w-10 h-10 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-150 pointer-events-none"></div>
             </div>
         )}
     </>

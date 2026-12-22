@@ -351,7 +351,7 @@ export default function Results() {
                 proceed
               </span>
               <span className="relative flex items-center justify-center w-10 h-10 border border-[#fcfcfc] rotate-45 transition-transform duration-300 group-hover:scale-125">
-                <span className="fixed w-10 h-10 flex items-center justify-center border-2 border-dashed border-[#fcfcfc] transition-transform duration-300 group-hover:scale-125 pointer-events-none">                  
+                <span className="fixed w-10 h-10 flex items-center justify-center border border-dashed border-[#fcfcfc] transition-transform duration-300 group-hover:scale-125 pointer-events-none">                  
                     <FaPlay className="text-[12px] text-[#fcfcfc] -rotate-45"/>                  
                 </span>
               </span>
@@ -372,17 +372,17 @@ export default function Results() {
       <div className="group fixed flex justify-center items-center bottom-32 left-8 md:bottom-15 md:left-15 cursor-pointer z-1000">
         <Link 
             href="/"
-            className={`flex justify-center items-center w-10 h-10 rotate-45  transition-transform duration-300 group-hover:scale-125 z-100"
-            ${isCameraOpen ? "border-2 border-[#fcfcfc]" : "border-2 border-[#fcfcfc]"}`}
+            className={`flex justify-center items-center w-10 h-10 rotate-45 transition-transform duration-300 group-hover:scale-125 z-100
+            ${isCameraOpen ? "border border-[#fcfcfc]" : "border-2 border-[#fcfcfc]"}`}
         >
             <div 
-              className={`uppercase text-sm -rotate-45"
+              className={`uppercase text-sm -rotate-45
               ${isCameraOpen ? "text-[#fcfcfc]" : "text-[#fcfcfc]" }`}>
-                <FaPlay className="rotate-15 text-[12px]" />
+                <FaPlay className="rotate-180 text-[12px]" />
             </div>
         </Link>
-        <div className={`fixed bottom-32 left-8 md:bottom-15 md:left-15 w-10 h-10 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-150 pointer-events-none
-        ${isCameraOpen ? "border-2 border-[#fcfcfc]" : "border-[#fcfcfc]"}`}></div>
+        <div className={`fixed bottom-32 left-8 md:bottom-15 md:left-15 w-10 h-10 rotate-45 border border-dashed transition-transform duration-300 group-hover:scale-155 pointer-events-none
+        ${isCameraOpen ? "border border-[#fcfcfc]" : "border-[#fcfcfc]"}`}></div>
         <div className={`transition-transform duration-300 group-hover:translate-x-4 ml-4 text-[14px] font-semibold uppercase
           ${isCameraOpen ? "text-[#fcfcfc] font-normal tracking-wider" : "text-[#fcfcfc]"}`}>back</div>
     </div>
